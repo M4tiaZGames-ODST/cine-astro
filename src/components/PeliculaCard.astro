@@ -1,0 +1,23 @@
+---
+import { Clock, Film, ArrowRight } from "lucide-astro";
+import {
+    type Pelicula,
+    formatearCLP,
+    formatearDuracion,
+} from "../data/peliculas";
+
+interface Props {
+    pelicula: Pelicula;
+}
+
+const { pelicula } = Astro.props;
+const precioDesde = Math.min(...pelicula.funciones.map((f) => f.precioCLP));
+---
+
+<article class="tarjeta-cine overflow-hidden flex flex-col justify-between">
+    <div>
+        <div class="relative aspect-[2/3] bg-[var(--bg-secundario)] overflow-hidden">
+            
+        </div>
+    </div>
+</article>

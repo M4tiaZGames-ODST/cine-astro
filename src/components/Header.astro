@@ -1,0 +1,47 @@
+---
+import { Film } from "lucide-astro";
+
+const pathname = Astro.url.pathname;
+
+const enlaces = [
+    { href: "/", etiqueta: "Inicio" },
+    { href: "/cartalera", etiqueta: "Cartelera" },
+    { href: "/confiteria", etiqueta: "Confiteria" },
+];
+---
+
+<header class="border-b border-[var(--borde-sutil)] bg-[var(--bg-secundario)] sticky top-0 z-50">
+    <nav class="contenedor h-16 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2 font-bold text-xl tracking-tight text-white no-underline">
+            <Film class="w-6 h-6 text-[var(--acento-primario)]" />
+            <span>Cine <span class="text-[var(--acento-primario)]">Austral</span></span>
+        </a>
+
+        <ul class="flex items-center gap-6 list-none m-0 p-0 text-sm font-medium">
+            {
+                enlaces.map((enlace) => {
+                    const activa =
+                    enlace.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(enlace.href);
+
+                return (
+                    <li>
+                     <a
+                        href={enlace.href}
+                        class:list={[
+                            "transition-colors no-underline",
+                            activa
+                            ? "text-white font-semibold"
+                            : "text-[var(--texto-secundario)] hover:text-white",
+                        ]}
+                        >
+                            {enlace.etiqueta}
+                        </a>
+                    </li>
+                    );
+                })
+            }
+        </ul>
+    </nav>
+</header>
